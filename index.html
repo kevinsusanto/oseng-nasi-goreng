@@ -93,6 +93,10 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .ing small{display:block;font-weight:600;color:var(--soft);font-size:11px}
 .ing em{position:absolute;top:6px;right:6px;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:11px;border-radius:999px;min-width:20px;height:20px;display:none;align-items:center;justify-content:center;padding:0 5px}
 .ing em.on{display:flex}
+.tabs{display:none;gap:4px;margin-bottom:8px}
+.tabs button{flex:1;border:0;background:var(--glass);border-radius:10px;min-height:38px;font-weight:700;font-size:12.5px;color:var(--soft);position:relative;white-space:nowrap;padding:0 6px}
+.tabs button[aria-selected=true]{background:#fff;color:#0c1129}
+.tabs button.sug::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
 .sample{font-size:12px;color:var(--soft);margin:12px 0 0}
 .modal{position:fixed;inset:0;background:rgba(5,8,22,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
 .modal[hidden]{display:none}
@@ -128,7 +132,38 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .lock{margin-top:18px;background:var(--glass);border:1px dashed rgba(255,255,255,.25);border-radius:18px;padding:14px;font-weight:600;color:#d7dcee}
 #st{font-size:13px;color:#5b6480;font-weight:600}
 @media(max-width:1060px){.app{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}}
-@media(max-width:760px){.top{padding:14px 14px 4px}.app{padding:6px 14px 24px}.side{grid-template-columns:minmax(0,1fr)}.dock{grid-template-columns:minmax(0,1fr)}.gauges{grid-template-columns:minmax(0,1fr)}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}.res{grid-template-columns:90px minmax(0,1fr)}.acts kbd{display:none}.side{display:contents}.cust{order:-1}.app{display:flex;flex-direction:column}.hud .pill{padding:4px 10px}.hint{font-size:13px}}
+@media(max-width:760px){
+ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+ .top{padding:8px 12px 4px;gap:8px;flex-wrap:nowrap}
+ .top p,.hud .pill:nth-child(2),.hud .pill:nth-child(3){display:none}
+ .top h1{font-size:18px}.logo{width:34px;height:34px;border-radius:10px}.logo svg{width:20px;height:20px}
+ .hud{gap:6px;flex-wrap:nowrap}.pill{min-height:34px;padding:2px 10px;border-radius:10px;gap:6px}.pill span{font-size:11px}.pill b{font-size:14px}.ib{width:34px;height:34px;border-radius:10px}
+ .app{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;justify-content:flex-start;padding:4px 10px 10px;overflow-y:auto}
+ .side{display:contents}
+ .card{border-radius:16px}
+ .cust{order:-1;padding:8px 10px;grid-template-columns:40px minmax(0,1fr);gap:6px 10px;flex:none}
+ #cvc{width:40px;border-radius:12px}
+ .who{font-size:13px}.bubble{font-size:12.5px;padding:5px 9px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .order{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px}.order strong{width:auto;white-space:nowrap;font-size:12px;margin-right:2px;flex:none}.chip{flex:none;white-space:nowrap;font-size:11px;padding:3px 8px}
+ .pat{height:4px}
+ .play{gap:8px;flex:none}
+ .stage{border-radius:16px;background:#1a2456}
+ #cv{width:auto;max-width:100%;height:clamp(150px,100dvh - 515px,300px);margin:0 auto}
+ .hint{top:6px;font-size:12px;padding:6px 12px}.toast{font-size:13px;bottom:8px;padding:8px 14px}
+ .dock{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}
+ .prog{display:none}
+ .seg{padding:3px}.seg .thumb{top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4)}.seg button{min-height:34px;font-size:13px;padding:0 4px}
+ .gauges{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.g{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.g .lbl{font-size:11px}.g b{min-width:0;font-size:12px}
+ .acts{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.acts button{min-height:50px;font-size:10.5px;border-radius:12px;padding:4px 2px;gap:2px;line-height:1.1}.acts button svg.i{width:20px;height:20px}.acts kbd{display:none}
+ .shelf{flex:1 0 auto;min-height:146px;display:flex;flex-direction:column;padding:8px}
+ .shelf .head,.sample,.grp{display:none}
+ .tabs{display:flex}
+ .gw{display:none}.gw.on{display:block}
+ .items{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x proximity;scrollbar-width:none}
+ .ing{flex:1 0 66px;min-height:84px;padding:8px 2px 6px;scroll-snap-align:start;border-radius:12px}.ing svg{width:28px;height:32px}.ing span{font-size:11px}.ing small{font-size:10px}.ing em{top:4px;right:4px}
+ .res{grid-template-columns:90px minmax(0,1fr)}.mc{padding:20px;border-radius:22px}
+}
+@media(max-width:760px) and (max-height:640px){.bubble{display:none}.cust{grid-template-columns:28px minmax(0,1fr)}#cvc{width:28px;border-radius:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -358,9 +393,11 @@ let DL=null;
 (async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){}})();
 
 /* ---------- shelf ---------- */
+const TABS=['Bumbu','Lauk','Nasi','Saus','Tabur'];let tab=0,lastSg=-2;
 function buildShelf(){
- $('shelf').innerHTML=GROUPS.map((g,i)=>`<div class="grp">${g}</div><div class="items">`+Object.entries(ING).filter(([,v])=>v.g===i).map(([k,v])=>`<button class="ing" data-k="${k}" aria-label="${v.n}, tambah ${fmt(v.per||1)} ${v.u}">${ICO[v.ico](v.c)}<span>${v.n}<small>+${fmt(v.per||1)} ${v.u}</small></span><em id="n-${k}"></em></button>`).join('')+`</div>`).join('');
+ $('shelf').innerHTML=`<div class="tabs" role="tablist">${TABS.map((t,i)=>`<button role="tab" data-t="${i}" aria-selected="${i===0}">${t}</button>`).join('')}</div>`+GROUPS.map((g,i)=>`<div class="gw${i===0?' on':''}" data-g="${i}"><div class="grp">${g}</div><div class="items">`+Object.entries(ING).filter(([,v])=>v.g===i).map(([k,v])=>`<button class="ing" data-k="${k}" aria-label="${v.n}, tambah ${fmt(v.per||1)} ${v.u}">${ICO[v.ico](v.c)}<span>${v.n}<small>+${fmt(v.per||1)} ${v.u}</small></span><em id="n-${k}"></em></button>`).join('')+`</div></div>`).join('');
 }
+function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===t));document.querySelectorAll('.gw').forEach(g=>g.classList.toggle('on',+g.dataset.g===t))}
 function fmt(x){const w=Math.floor(x),f=x-w;const fr=Math.abs(f-.5)<.01?'½':'';return w?(w+(fr?' '+fr:'')):(fr||'0')}
 
 /* ---------- helpers ---------- */
@@ -427,7 +464,7 @@ function stirCount(d){
 function autoStir(){if(!S.wok||S.auto||S.toss)return;aInit();S.auto={t:0,pu:null,pv:null};SFX.clang(.7);if(S.parts.length){stirCount(1.7);stirCount(1.7)}}
 function toss(){
  if(!S.wok||S.toss||!S.parts.length)return;aInit();
- S.toss={t:0,landed:false};SFX.whoosh();S.since=0;S.mix=Math.min(1,S.mix+.2);logPush({type:'toss'});
+ S.toss={t:0,landed:false};try{navigator.vibrate&&navigator.vibrate(25)}catch(x){}SFX.whoosh();S.since=0;S.mix=Math.min(1,S.mix+.2);logPush({type:'toss'});
  for(const p of S.parts){p.vz=rnd(260,560);p.u+=rnd(-.05,.05)}
  if(S.gas===3&&S.temp>200&&solids().length){S.wokHei++;setTimeout(()=>{SFX.fire();for(let i=0;i<46;i++)S.fx.push({k:'fire',x:CX+rnd(-160,160),y:CY+rnd(-10,30),vx:rnd(-40,40),vy:rnd(-260,-120),life:rnd(.5,.9),r:rnd(18,40)})},120);toast('Wok hei! Aroma asap bakarnya keluar.',1800)}
 }
@@ -598,12 +635,15 @@ function ui(){
  const it=S.items,aro=['bputih','bmerah','cabai','terasi'].some(k=>it[k]),sea=['kmanis','kasin','garam','tiram','sambal'].some(k=>it[k]);
  const done=[S.wok,S.gas>0||S.temp>80,!!it.minyak,aro,!!it.nasi,sea&&S.stirs>=8,false];
  const now=done.indexOf(false);
+ const sg=!S.wok?-1:!it.minyak||!aro?0:!it.nasi?(['telur','udang','ayam','kol'].some(k=>it[k])?2:1):!sea?3:-1;
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('sug',+b.dataset.t===sg&&tab!==sg));
+ if(sg!==lastSg){lastSg=sg;if(sg>=0)setTab(sg)}
  $('steps').innerHTML=`<span>${STEPS[now]}</span><div class="segs">${STEPS.map((s,i)=>`<i class="${done[i]?'done':i===now?'now':''}" title="${s}"></i>`).join('')}</div><small>${now+1}/7</small>`;
  $('b-wok').disabled=!S.cust||S.wok;
  ['b-stir','b-toss','b-taste','b-trash','b-serve'].forEach(id=>$(id).disabled=!S.cust||!S.wok);
  $('h-score').textContent=S.score;$('h-round').textContent=S.round;$('h-tip').textContent='Rp'+S.tip.toLocaleString('id-ID');
 }
-let hintT=0;
+let hintT=0;const touchUI=matchMedia('(max-width:760px),(pointer:coarse)');
 function meters(){
  $('t-val').textContent=Math.round(S.temp)+'°C';$('t-mk').style.left=clamp((S.temp-25)/300)*100+'%';
  const need={nasi:.7,udang:.6,ayam:.6,telur:.6},ks=Object.keys(need).filter(k=>S.items[k]);
@@ -625,6 +665,7 @@ function hint(){meters();
  else if(!['kmanis','kasin','garam','tiram','sambal'].some(k=>it[k]))t='Nasi matang. Bumbui: kecap manis, kecap asin, garam…';
  else t='Kelihatan siap. Cicip (C) dulu, lalu Sajikan (Enter).';
  if(S.gas===0&&S.parts.length&&!w)t='Apinya mati. Nyalakan lagi atau langsung Sajikan.';
+ if(touchUI.matches)t=t.replace(' (klik kompor atau W)',' (ketuk kompor)').replace(/ \((spasi|S|C|Enter)\)/g,'').replace('Geser sutil','Usap sutil');
  if(h.textContent!==t)h.textContent=t;h.classList.toggle('warn',w);
 }
 
@@ -868,7 +909,7 @@ cv.addEventListener('pointermove',e=>{const p=toLogical(e);const dx=p.x-ptr.x,dy
   if(dist>.09&&performance.now()-lastClang>170&&Math.random()<.5){lastClang=performance.now();SFX.clang(rnd(.35,.7))}}ptr.lu=d.u;ptr.lv=d.v}ptr.ts=e.timeStamp});
 const up=()=>{ptr.down=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{ptr.in=false;ptr.down=false});
-$('shelf').addEventListener('click',e=>{const b=e.target.closest('.ing');if(b)addIng(b.dataset.k)});
+$('shelf').addEventListener('click',e=>{const t=e.target.closest('.tabs button');if(t){setTab(+t.dataset.t);return}const b=e.target.closest('.ing');if(b){addIng(b.dataset.k);try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}});
 $('gas').addEventListener('click',e=>{const b=e.target.closest('button');if(b){aInit();setGas(+b.dataset.g)}});
 $('b-wok').addEventListener('click',()=>{aInit();placeWok()});
 $('b-stir').addEventListener('click',autoStir);
