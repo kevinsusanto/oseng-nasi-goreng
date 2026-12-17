@@ -23,3 +23,4 @@ No accounts, no saved progress between visits, no leaderboard, no recorded audio
 | Date | What was shown | Proof the main path works | What the person said |
 | --- | --- | --- | --- |
 | 2026-12-17 | First version: wok, gas, 17 ingredients, stir/toss/taste, customers, recipe download | proof/2026-12-17-recipe-unlocked.jpg | "Gila bagus banget ini" |
+| 2026-12-17 | Modern UI: night palette, glass panels, line icons, one-screen desktop layout, order-first phone layout | proof/2026-12-17-modern-desktop.jpg | Asked: "Boleh dibuat lebih modern dulu gak UI nya?" — reaction pending |

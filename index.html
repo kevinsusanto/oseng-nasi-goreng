@@ -7,172 +7,199 @@
 <meta name="claude:search" content="Oseng Nasi Goreng is an arcade cooking game set at a night street-food cart. The player sets a wok on the stove, lights the gas, adds oil, garlic, shrimp, egg, rice, kecap manis, kecap asin and other condiments, stirs and tosses with synthesized sizzle, flame and spatula sounds, then a customer judges the saltiness. When the seasoning is right the player can save the recipe they cooked. A cooking simulator and wok-tossing game in Indonesian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#1f47c4,#0d1f63);--panel:light-dark(#fbfaf5,#16214b);--ink:light-dark(#14203f,#eef2ff);--soft:light-dark(#5b6788,#a9b4d6);--line:light-dark(#dfe3ee,#2b3a6e);--red:#e3261d;--yel:#ffcd2e;--chip:light-dark(#eef1f8,#203063)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c1129;--bg2:#121a3d;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--edge:rgba(255,255,255,.1);--ink:#f3f5fb;--soft:#a2abc8;--red:#ff4a3d;--blue:#4767ff;--ok:#3ddc97;--r:20px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;margin:0;line-height:1.05}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;max-width:1320px;margin:0 auto;padding:18px 16px 6px;color:#fff}
-header h1{font-size:clamp(34px,5vw,52px);letter-spacing:.5px;text-shadow:0 3px 0 var(--red)}
-header p{margin:2px 0 0;color:#dfe6ff;font-weight:700}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 20% -10%,#1d2a6b 0,transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;max-width:1360px;margin:0 auto;padding:18px 20px 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,74,61,.35)}
+.logo svg{width:28px;height:28px;stroke:#fff}
+.top h1{font-size:clamp(24px,3.2vw,34px)}
+.top p{margin:2px 0 0;color:var(--soft);font-size:13px;font-weight:600}
 .hud{margin-inline-start:auto;display:flex;flex-wrap:wrap;gap:8px}
-.hud span,.hud button{background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:8px 14px;font-weight:800;color:#fff;min-height:44px;display:flex;align-items:center;gap:6px}
-.hud b{color:var(--yel);font-weight:800}
-.game{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:16px;max-width:1320px;margin:0 auto;padding:10px 16px 28px}
-.card{background:var(--panel);border-radius:18px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.cust{display:flex;flex-direction:column;gap:10px;align-self:start}
-#cvc{width:100%;max-width:220px;aspect-ratio:220/240;align-self:center;display:block}
-.who{font-family:"Lilita One";font-size:22px}
-.bubble{position:relative;background:var(--chip);border-radius:14px;padding:10px 12px;font-weight:700;min-height:64px}
-.bubble:before{content:"";position:absolute;top:-9px;left:28px;border:9px solid transparent;border-top:0;border-bottom-color:var(--chip)}
-.pat{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.pat i{display:block;height:100%;width:100%;background:#2bb673;transition:width .3s}
-.order{font-size:14px;color:var(--soft)}
-.order b{color:var(--ink)}
-.stove{display:flex;flex-direction:column;gap:10px}
-.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:13px;font-weight:800}
-.steps li{padding:5px 10px;border-radius:999px;background:var(--chip);color:var(--soft)}
-.steps li.done{background:#d9f3e5;color:#11653c}
-.steps li.now{background:var(--yel);color:#3b2a00}
-.stage{position:relative;border-radius:16px;overflow:hidden;background:#222;touch-action:none}
+.pill{display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:6px 14px;min-height:44px}
+.pill span{font-size:12px;color:var(--soft);font-weight:600}
+.pill b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);display:grid;place-items:center}
+.ib:hover{background:var(--glass2)}
+.app{display:grid;grid-template-columns:minmax(0,calc(max(440px,100vh - 320px)*1.43)) 360px;justify-content:center;gap:16px;max-width:1360px;margin:0 auto;padding:8px 20px 28px}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);padding:16px;backdrop-filter:blur(12px)}
+.play{display:flex;flex-direction:column;gap:12px}
+.stage{position:relative;border-radius:24px;overflow:hidden;background:#111;touch-action:none;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:1px solid var(--edge)}
 #cv{display:block;width:100%;aspect-ratio:800/560;cursor:none}
-.hint{position:absolute;left:12px;right:12px;top:12px;background:rgba(15,22,48,.82);color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;pointer-events:none}
-.hint.warn{background:var(--red)}
-.toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:#14203f;border-radius:14px;padding:10px 16px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.25);max-width:90%;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
-.toast.on{opacity:1}
-.ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center}
-.lbl{font-size:13px;font-weight:800;color:var(--soft)}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button,.acts button{border:2px solid var(--line);background:var(--panel);border-radius:12px;min-height:44px;padding:6px 12px;font-weight:800}
-.seg button[aria-pressed=true]{background:#ff7a1a;border-color:#ff7a1a;color:#fff}
-.seg button[data-g="0"][aria-pressed=true]{background:#5b6788;border-color:#5b6788}
-.temp{display:flex;align-items:center;gap:10px}
-.temp .bar{flex:1;height:12px;border-radius:9px;background:linear-gradient(90deg,#7fb3ff,#ffd04a 45%,#ff7a1a 70%,#d4140b);position:relative}
-.temp .bar i{position:absolute;top:-5px;width:6px;height:22px;border-radius:3px;background:var(--ink);transform:translateX(-50%);transition:left .2s}
-.temp .bar.dn{background:linear-gradient(90deg,#f6f1e4,#f0d79a 40%,#d9a441 70%,#7a4a22 85%,#23160d)}
-.temp b{width:64px;text-align:end;font-size:18px}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.acts button kbd{font:700 11px Nunito;opacity:.6;margin-inline-start:4px}
-.acts .go{background:var(--red);border-color:var(--red);color:#fff}
-.acts .wk{background:#14203f;border-color:#14203f;color:#fff}
-button:disabled{opacity:.45;cursor:not-allowed}
-.shelf h2{font-size:24px;margin-bottom:6px}
-.grp{font-size:13px;font-weight:800;color:var(--soft);margin:10px 0 4px}
-.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.ing{display:flex;align-items:center;gap:8px;text-align:start;border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:5px 8px;min-height:52px;position:relative}
-.ing:hover{border-color:#ff7a1a}
-.ing:active{transform:translateY(1px)}
-.ing svg{width:30px;height:36px;flex:none}
-.ing span{font-weight:800;font-size:14px;line-height:1.15}
-.ing small{display:block;font-weight:700;color:var(--soft);font-size:12px}
-.ing em{position:absolute;top:-7px;right:-5px;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:12px;border-radius:999px;min-width:22px;height:22px;display:none;align-items:center;justify-content:center;padding:0 5px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:calc(100% - 28px);width:max-content;background:rgba(10,14,34,.66);backdrop-filter:blur(10px);border:1px solid var(--edge);color:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;pointer-events:none;text-align:center;transition:background .2s}
+.hint.warn{background:var(--red);border-color:transparent}
+.toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,8px);background:#fff;color:#0c1129;border-radius:16px;padding:10px 18px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:90%;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.dock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center}
+.prog{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.prog .segs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:1}
+.prog i{height:6px;border-radius:9px;background:var(--glass2)}
+.prog i.done{background:var(--ok)}
+.prog i.now{background:#fff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.prog span{font-size:13px;font-weight:700;white-space:nowrap}
+.prog small{color:var(--soft);font-weight:600;font-size:13px}
+.lbl{font-size:12px;font-weight:700;color:var(--soft)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(0,0,0,.25);border:1px solid var(--edge);border-radius:14px;padding:4px;--i:0}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:10px;background:var(--glass2);transform:translateX(calc(var(--i)*100%));transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .2s}
+.seg.lit .thumb{background:linear-gradient(180deg,#ff6a3d,#ff3b2f);box-shadow:0 6px 18px rgba(255,74,61,.45)}
+.seg button{position:relative;border:0;background:none;min-height:40px;padding:0 14px;font-weight:700;font-size:14px;color:var(--soft)}
+.seg button[aria-pressed=true]{color:#fff}
+.gauges{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.g{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center}
+.g .bar{height:8px;border-radius:9px;background:linear-gradient(90deg,#5b8cff,#ffd04a 45%,#ff7a1a 70%,#ff3b2f);position:relative}
+.g .bar.dn{background:linear-gradient(90deg,#f6f1e4,#f0d79a 40%,#d9a441 70%,#7a4a22 85%,#23160d)}
+.g .bar i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--bg);transform:translate(-50%,-50%);transition:left .2s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.g b{min-width:76px;text-align:end;font-size:14px;font-variant-numeric:tabular-nums}
+.acts{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.acts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--edge);background:var(--glass);border-radius:16px;min-height:60px;padding:6px;font-weight:700;font-size:13px;transition:background .15s,transform .1s}
+.acts button:hover:not(:disabled){background:var(--glass2)}
+.acts button:active:not(:disabled){transform:scale(.97)}
+.acts button svg.i{width:24px;height:24px}
+.acts kbd{font:600 10px "Plus Jakarta Sans";color:var(--soft);border:1px solid var(--edge);border-radius:6px;padding:0 5px}
+.acts .go{background:var(--red);border-color:transparent;box-shadow:0 10px 24px -6px rgba(255,74,61,.6)}
+.acts .go:hover:not(:disabled){background:#ff6155}
+.acts .go kbd{color:#fff;border-color:rgba(255,255,255,.4)}
+.acts .wk{background:#fff;color:#0c1129;border-color:transparent}
+.acts .wk kbd{color:#556}
+button:disabled{opacity:.35;cursor:not-allowed}
+.side{display:flex;flex-direction:column;gap:12px}
+.cust{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px 14px;align-items:center}
+#cvc{width:84px;height:auto;aspect-ratio:220/240;border-radius:20px;background:#22306b;display:block}
+.who{font-weight:800;font-size:17px}
+.bubble{margin-top:4px;background:#fff;color:#0c1129;border-radius:4px 16px 16px 16px;padding:8px 12px;font-weight:600;font-size:14px}
+.order{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.order strong{width:100%;font-size:14px}
+.chip{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--glass2);color:var(--ink)}
+.chip.req{background:rgba(71,103,255,.25)}
+.pat{grid-column:1/-1;height:6px;border-radius:9px;background:var(--glass2);overflow:hidden}.pat i{display:block;height:100%;width:100%;background:var(--ok);transition:width .3s}
+.shelf h2{font-size:18px}
+.shelf .head{display:flex;justify-content:space-between;align-items:baseline}
+.grp{font-size:12px;font-weight:700;color:var(--soft);margin:14px 0 6px}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ing{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;border:1px solid var(--edge);background:rgba(255,255,255,.04);border-radius:16px;padding:10px 4px 8px;min-height:92px;position:relative;transition:background .15s,transform .1s,border-color .15s}
+.ing:hover{background:var(--glass2);border-color:rgba(255,255,255,.22)}
+.ing:active{transform:scale(.95)}
+.ing svg{width:34px;height:40px;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.ing span{font-weight:700;font-size:12.5px;line-height:1.2}
+.ing small{display:block;font-weight:600;color:var(--soft);font-size:11px}
+.ing em{position:absolute;top:6px;right:6px;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:11px;border-radius:999px;min-width:20px;height:20px;display:none;align-items:center;justify-content:center;padding:0 5px}
 .ing em.on{display:flex}
-.modal{position:fixed;inset:0;background:rgba(8,15,45,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.sample{font-size:12px;color:var(--soft);margin:12px 0 0}
+.modal{position:fixed;inset:0;background:rgba(5,8,22,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
 .modal[hidden]{display:none}
-.mc{background:var(--panel);border-radius:20px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:22px}
-.mc h2{font-size:clamp(32px,5vw,46px);color:var(--red)}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;padding:0;list-style:none;counter-reset:s}
-.how li{background:var(--chip);border-radius:12px;padding:10px;font-weight:700;font-size:15px}
-.big{background:var(--red);color:#fff;border:0;border-radius:14px;padding:12px 22px;font-size:20px;font-family:"Lilita One";min-height:52px}
-.res{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start}
-#cvr{width:100%;aspect-ratio:220/240}
-.quote{font-family:"Lilita One";font-size:clamp(24px,3.6vw,32px);line-height:1.1}
-.stars{font-size:28px;color:var(--yel);letter-spacing:2px;-webkit-text-stroke:1px #b07d00}
-.meters{display:grid;gap:10px;margin:12px 0}
-.mt{display:grid;grid-template-columns:62px minmax(0,1fr) 92px;gap:8px;align-items:center;font-weight:800;font-size:14px}
-.mt .tr{position:relative;height:16px;border-radius:9px;background:var(--chip)}
-.mt .zn{position:absolute;top:0;bottom:0;background:#bfe9d2;border-radius:9px}
-.mt .mk{position:absolute;top:-4px;width:8px;height:24px;border-radius:4px;background:var(--red);transform:translateX(-50%)}
-.mt span:last-child{color:var(--soft);font-size:13px}
-.notes{margin:6px 0 0;padding-inline-start:18px;font-weight:700}
-.rcp{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
-.rcp h3{font-size:24px}
-.rcp input{width:100%;font:800 16px Nunito;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);margin:8px 0}
-.rcp pre{white-space:pre-wrap;background:var(--chip);border-radius:12px;padding:12px;font:600 14px/1.5 Nunito;max-height:260px;overflow:auto}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.row button{border:2px solid var(--line);background:var(--panel);border-radius:12px;min-height:44px;padding:6px 14px;font-weight:800}
-.row .go{background:var(--red);border-color:var(--red);color:#fff}
-.lock{background:var(--chip);border-radius:12px;padding:12px;font-weight:700;margin-top:14px}
-#st{font-size:14px;color:var(--soft);font-weight:700}
-.sample{font-size:12px;color:var(--soft);margin:6px 0 0}
-@media(max-width:1150px){.game{grid-template-columns:minmax(0,1fr) 290px}.cust{grid-column:1/-1;display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center}.cust #cvc{grid-row:span 4}}
-@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}#cvr{max-width:150px}.cust{grid-template-columns:100px minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mc{background:#151c3f;border:1px solid var(--edge);border-radius:28px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:28px;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.mc h2{font-size:clamp(30px,4.6vw,44px)}
+.mc>p{color:var(--soft);font-size:16px;max-width:60ch}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:20px 0;padding:0;list-style:none}
+.how li{background:var(--glass);border:1px solid var(--edge);border-radius:18px;padding:14px;font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.how svg{width:30px;height:36px}
+.big{background:var(--red);color:#fff;border:0;border-radius:16px;padding:14px 26px;font-size:17px;font-weight:800;min-height:54px;box-shadow:0 14px 30px -8px rgba(255,74,61,.6)}
+.big:hover{background:#ff6155}
+.res{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}
+#cvr{width:100%;aspect-ratio:220/240;border-radius:24px;background:#22306b}
+.quote{font-size:clamp(22px,3.4vw,30px);font-weight:800;line-height:1.15;margin:4px 0}
+.stars{font-size:24px;color:#ffd24a;letter-spacing:3px}
+.meters{display:grid;gap:12px;margin:20px 0 8px;background:var(--glass);border:1px solid var(--edge);border-radius:18px;padding:16px}
+.mt{display:grid;grid-template-columns:56px minmax(0,1fr) 86px;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.mt .tr{position:relative;height:10px;border-radius:9px;background:var(--glass2)}
+.mt .zn{position:absolute;top:0;bottom:0;background:rgba(61,220,151,.45);border-radius:9px}
+.mt .mk{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--red);transform:translate(-50%,-50%)}
+.mt span:last-child{color:var(--soft);font-size:13px;text-align:end}
+.notes{margin:10px 0 0;padding-inline-start:18px;font-weight:600;color:#d7dcee}
+.notes li{margin:3px 0}
+.rcp{margin-top:20px;background:#fff;color:#0c1129;border-radius:20px;padding:18px}
+.rcp h3{font-size:22px}
+.rcp .lbl{color:#5b6480}
+.rcp input{width:100%;font:700 16px "Plus Jakarta Sans";padding:11px 14px;border-radius:12px;border:1px solid #d8dce8;background:#f6f7fb;color:#0c1129;margin:10px 0}
+.rcp pre{white-space:pre-wrap;background:#f6f7fb;border-radius:14px;padding:14px;font:500 13.5px/1.6 "Plus Jakarta Sans";max-height:240px;overflow:auto;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.row button{border:1px solid var(--edge);background:var(--glass);border-radius:14px;min-height:46px;padding:6px 16px;font-weight:700}
+.rcp .row button{border-color:#d8dce8;background:#fff;color:#0c1129}
+.row .go,.rcp .row .go{background:var(--red);border-color:transparent;color:#fff}
+.lock{margin-top:18px;background:var(--glass);border:1px dashed rgba(255,255,255,.25);border-radius:18px;padding:14px;font-weight:600;color:#d7dcee}
+#st{font-size:13px;color:#5b6480;font-weight:600}
+@media(max-width:1060px){.app{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}}
+@media(max-width:760px){.top{padding:14px 14px 4px}.app{padding:6px 14px 24px}.side{grid-template-columns:minmax(0,1fr)}.dock{grid-template-columns:minmax(0,1fr)}.gauges{grid-template-columns:minmax(0,1fr)}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}.res{grid-template-columns:90px minmax(0,1fr)}.acts kbd{display:none}.side{display:contents}.cust{order:-1}.app{display:flex;flex-direction:column}.hud .pill{padding:4px 10px}.hint{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>Oseng Nasi Goreng</h1>
-    <p>Warung tek-tek malam · racik, oseng, sajikan</p>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M3 11h18a9 6.5 0 0 1-18 0z"/><path d="M21 11l2-1M8 7c0-1.5 1.5-1.5 1.5-3M12 7c0-1.5 1.5-1.5 1.5-3"/></svg></div>
+    <div><h1>Oseng Nasi Goreng</h1><p>Warung tek-tek malam</p></div>
   </div>
   <div class="hud">
-    <span>Skor <b id="h-score">0</b></span>
-    <span>Pelanggan <b id="h-round">0</b></span>
-    <span>Tip <b id="h-tip">Rp0</b></span>
-    <button id="b-mute" aria-pressed="false">Suara: nyala</button>
+    <div class="pill"><span>Skor</span><b id="h-score">0</b></div>
+    <div class="pill"><span>Pelanggan</span><b id="h-round">0</b></div>
+    <div class="pill"><span>Tip</span><b id="h-tip">Rp0</b></div>
+    <button class="ib" id="b-mute" aria-pressed="false" aria-label="Matikan suara"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="snd-w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
   </div>
 </header>
 
-<main class="game">
-  <section class="card cust" aria-label="Pelanggan">
-    <canvas id="cvc" width="220" height="240"></canvas>
-    <div class="who" id="c-name">Belum ada pelanggan</div>
-    <div class="bubble" id="c-say">Pukul wajan tek-tek buat manggil pembeli!</div>
-    <div class="order" id="c-order"></div>
-    <div class="pat" title="Kesabaran pelanggan"><i id="c-pat"></i></div>
-  </section>
-
-  <section class="card stove" aria-label="Kompor dan wajan">
-    <ol class="steps" id="steps"></ol>
+<main class="app">
+  <section class="play">
     <div class="stage">
       <canvas id="cv" width="800" height="560" aria-label="Wajan di atas kompor. Geser sutil di dalam wajan untuk mengoseng."></canvas>
       <div class="hint" id="hint">Taruh wajan di atas kompor dulu, Bang.</div>
       <div class="toast" id="toast"></div>
     </div>
-    <div class="ctl">
-      <div class="lbl">Api kompor</div>
+    <div class="card dock">
+      <div class="prog" id="steps"></div>
       <div class="seg" id="gas" role="group" aria-label="Api kompor">
+        <span class="thumb"></span>
         <button data-g="0" aria-pressed="true">Mati</button>
         <button data-g="1" aria-pressed="false">Kecil</button>
         <button data-g="2" aria-pressed="false">Sedang</button>
         <button data-g="3" aria-pressed="false">Besar</button>
       </div>
-      <div class="lbl">Suhu wajan</div>
-      <div class="temp"><div class="bar"><i id="t-mk" style="left:0%"></i></div><b id="t-val">25°C</b></div>
-      <div class="lbl">Kematangan</div>
-      <div class="temp"><div class="bar dn"><i id="d-mk" style="left:0%"></i></div><b id="d-val">–</b></div>
-    </div>
-    <div class="acts">
-      <button class="wk" id="b-wok">Taruh wajan<kbd>W</kbd></button>
-      <button id="b-stir">Oseng<kbd>S</kbd></button>
-      <button id="b-toss">Lempar<kbd>Spasi</kbd></button>
-      <button id="b-taste">Cicip<kbd>C</kbd></button>
-      <button id="b-trash">Buang isi</button>
-      <button class="go" id="b-serve">Sajikan<kbd>Enter</kbd></button>
+      <div class="gauges">
+        <div class="g"><span class="lbl">Suhu</span><div class="bar"><i id="t-mk" style="left:0%"></i></div><b id="t-val">25°C</b></div>
+        <div class="g"><span class="lbl">Matang</span><div class="bar dn"><i id="d-mk" style="left:0%"></i></div><b id="d-val">–</b></div>
+      </div>
+      <div class="acts">
+        <button class="wk" id="b-wok"><svg class="i" viewBox="0 0 24 24"><path d="M3 10h18a9 6.5 0 0 1-18 0z"/><path d="M21 10l2-1M1 9l2 1"/></svg>Taruh wajan<kbd>W</kbd></button>
+        <button id="b-stir"><svg class="i" viewBox="0 0 24 24"><path d="M14 10l7-7"/><path d="M4.5 13.5l5 5 4.5-4.5-5-5z"/><path d="M3 21c3 0 5-1 6-2"/></svg>Oseng<kbd>S</kbd></button>
+        <button id="b-toss"><svg class="i" viewBox="0 0 24 24"><path d="M3 16h18a9 5 0 0 1-18 0z"/><path d="M8 10c0-3 2-5 4-7 2 2 4 4 4 7"/><circle cx="12" cy="9" r="1"/></svg>Lempar<kbd>Spasi</kbd></button>
+        <button id="b-taste"><svg class="i" viewBox="0 0 24 24"><ellipse cx="8" cy="8" rx="4.5" ry="5.5" transform="rotate(-45 8 8)"/><path d="M11 11l9 9"/></svg>Cicip<kbd>C</kbd></button>
+        <button id="b-trash"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Buang isi</button>
+        <button class="go" id="b-serve"><svg class="i" viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 9V7M10 7h4"/></svg>Sajikan<kbd>Enter</kbd></button>
+      </div>
     </div>
   </section>
 
-  <section class="card shelf" aria-label="Bahan dan bumbu">
-    <h2>Bahan &amp; bumbu</h2>
-    <div id="shelf"></div>
-    <p class="sample">Pelanggan dan pesanan di game ini rekaan.</p>
-  </section>
+  <aside class="side">
+    <section class="card cust" aria-label="Pelanggan">
+      <canvas id="cvc" width="220" height="240"></canvas>
+      <div>
+        <div class="who" id="c-name">Belum ada pelanggan</div>
+        <div class="bubble" id="c-say">Pukul wajan tek-tek buat manggil pembeli!</div>
+      </div>
+      <div class="order" id="c-order"></div>
+      <div class="pat" title="Kesabaran pelanggan"><i id="c-pat"></i></div>
+    </section>
+    <section class="card shelf" aria-label="Bahan dan bumbu">
+      <div class="head"><h2>Bahan &amp; bumbu</h2><span class="lbl">klik untuk masukkan</span></div>
+      <div id="shelf"></div>
+      <p class="sample">Pelanggan dan pesanan di game ini rekaan.</p>
+    </section>
+  </aside>
 </main>
 
 <div class="modal" id="m-start">
   <div class="mc">
-    <h2>Buka warung nasi goreng!</h2>
+    <h2>Buka warung nasi goreng</h2>
     <p>Pembeli antre di gerobakmu. Masak sesuai pesanan, jangan sampai keasinan. Kalau rasanya pas, resep racikanmu bisa disimpan buat masak di rumah.</p>
-    <ol class="how">
-      <li>Taruh wajan, nyalakan api, tuang minyak.</li>
-      <li>Tumis bawang, masukkan lauk dan nasi.</li>
-      <li>Bumbui: kecap manis, kecap asin, garam. Cicip dulu!</li>
-      <li>Geser sutil di wajan buat oseng. Api besar + lempar = wok hei.</li>
-    </ol>
+    <ol class="how" id="how"></ol>
     <button class="big" id="b-start">Tek-tek! Buka warung</button>
   </div>
 </div>
@@ -191,7 +218,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <div class="meters" id="r-meters"></div>
     <ul class="notes" id="r-notes"></ul>
     <div id="r-rcp"></div>
-    <div class="row"><button class="go" id="b-next">Pelanggan berikutnya (tek-tek!)</button></div>
+    <div class="row"><button class="go" id="b-next">Pelanggan berikutnya</button></div>
   </div>
 </div>
 
@@ -351,13 +378,14 @@ function logPush(e){const l=S.log[S.log.length-1];
  e.t=S.t;if(e.type==='stir'){e.n=1;e.t1=S.t}if(e.type==='toss')e.n=1;S.log.push(e)}
 
 /* ---------- actions ---------- */
+function gasUi(){const e=$('gas');e.style.setProperty('--i',S.gas);e.classList.toggle('lit',S.gas>0);e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.gas))}
 function setGas(g){
  if(!S.cust)return;
  if(g>0&&!S.wok){toast('Taruh wajannya dulu, Bang.');}
  const was=S.gas;if(g===was)return;S.gas=g;
  if(was===0&&g>0)SFX.ignite();else if(g===0){nb({type:'lowpass',f:500,f2:120,dur:.3,vol:.4})}else SFX.tick();
  logPush({type:'gas',g});
- document.querySelectorAll('#gas button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g));
+ gasUi();
 }
 function placeWok(){if(!S.cust||S.wok)return;S.wok=true;S.lift=-140;SFX.clang(1.2);setTimeout(()=>SFX.clang(.6),140);ui()}
 function addIng(k){
@@ -423,11 +451,11 @@ function newCustomer(){
  const o={dish:pick(DISH),salt:pick(SALT),sweet:pick(SWEET),spicy:pick(SPICY)};
  S.cust={p,o,mood:'neutral',x:240,leave:false};S.round++;S.pat=S.patMax;S.warned=false;
  S.wok=false;S.gas=0;S.temp=25;S.t=0;clearWok();S.log=[];
- document.querySelectorAll('#gas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==='0'));
+ gasUi();
  const bits=[o.spicy.l,o.salt.l,o.sweet.l].filter(Boolean);
  const line=`${pick(['Bang, ','Mas, ','Permisi Bang, ',''])}${o.dish.n.toLowerCase()} satu${bits.length?', '+bits.join(', '):''} ya!`;
  $('c-name').textContent=p.n;$('c-say').textContent=line;
- $('c-order').innerHTML=`Pesanan: <b>${o.dish.n}</b> · isi wajib: ${o.dish.req.map(k=>ING[k].n.toLowerCase()).join(', ')} · asin ${o.salt.d}, manis ${o.sweet.d}, pedas ${o.spicy.d}`;
+ $('c-order').innerHTML=`<strong>${o.dish.n}</strong>${o.dish.req.map(k=>`<span class="chip req">${ING[k].n}</span>`).join('')}<span class="chip">${o.salt.d==='normal'?'asin normal':o.salt.d}</span><span class="chip">${o.sweet.d==='normal'?'manis normal':o.sweet.d}</span><span class="chip">${o.spicy.d==='sedang'?'pedas sedang':o.spicy.d}</span>`;
  SFX.bell();setTimeout(()=>say(line,p.pitch),500);ui();
 }
 function evaluate(){
@@ -477,7 +505,7 @@ function serve(){
  showResult(r,tip);ui();
 }
 function showResult(r,tip){
- const c=S.cust,o=c.o,st=Math.max(1,Math.ceil(r.sc/20))*(r.sc>0);
+ const c=S.cust,o=c.o,st=Math.max(1,Math.round(r.sc/20))*(r.sc>0);
  $('r-who').textContent=`${c.p.n} · ${o.dish.n}`;
  $('r-quote').textContent='“'+r.q+'”';
  $('r-stars').textContent='★'.repeat(st)+'☆'.repeat(5-st);$('r-stars').setAttribute('aria-label',st+' dari 5 bintang');
@@ -570,7 +598,7 @@ function ui(){
  const it=S.items,aro=['bputih','bmerah','cabai','terasi'].some(k=>it[k]),sea=['kmanis','kasin','garam','tiram','sambal'].some(k=>it[k]);
  const done=[S.wok,S.gas>0||S.temp>80,!!it.minyak,aro,!!it.nasi,sea&&S.stirs>=8,false];
  const now=done.indexOf(false);
- $('steps').innerHTML=STEPS.map((s,i)=>`<li class="${done[i]?'done':i===now?'now':''}">${i+1}. ${s}</li>`).join('');
+ $('steps').innerHTML=`<span>${STEPS[now]}</span><div class="segs">${STEPS.map((s,i)=>`<i class="${done[i]?'done':i===now?'now':''}" title="${s}"></i>`).join('')}</div><small>${now+1}/7</small>`;
  $('b-wok').disabled=!S.cust||S.wok;
  ['b-stir','b-toss','b-taste','b-trash','b-serve'].forEach(id=>$(id).disabled=!S.cust||!S.wok);
  $('h-score').textContent=S.score;$('h-round').textContent=S.round;$('h-tip').textContent='Rp'+S.tip.toLocaleString('id-ID');
@@ -631,7 +659,7 @@ function update(dt){
  // toss
  if(S.toss){S.toss.t+=dt;const t=S.toss.t;S.lift=t<.45?-Math.sin(Math.PI*t/.45)*30:0;if(t>.62&&!S.toss.landed){S.toss.landed=true;SFX.clang(1);S.burst=Math.max(S.burst||0,clamp((S.temp-110)/150))}if(t>.9)S.toss=null}
  // particles
- const pull=Math.min(1,dt*.9);for(const p of S.parts){if(p.z===0){const m=Math.hypot(p.u,p.v);if(m>.55){const f=1-(1-.55/m)*pull;p.u*=f;p.v*=f}}if(p.z>0||p.vz>0){p.vz-=1500*dt;p.z+=p.vz*dt;if(p.z<=0){p.z=0;p.vz=0}}}
+ const pull=Math.min(1,dt*.9);for(const p of S.parts){if(p.z===0){const m=Math.hypot(p.u,p.v);if(m>.2){const f=1-pull*1.1*(m-.2)/m;p.u*=f;p.v*=f}}if(p.z>0||p.vz>0){p.vz-=1500*dt;p.z+=p.vz*dt;if(p.z<=0){p.z=0;p.vz=0}}}
  // fx
  S.fx=S.fx.filter(f=>(f.life-=dt)>0);for(const f of S.fx){f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.k==='grain')f.vy+=200*dt;if(f.k==='smoke'||f.k==='steam'){f.r+=dt*14;f.vx+=rnd(-20,20)*dt}}
  S.pours=S.pours.filter(p=>(p.t+=dt)<.9);
@@ -675,17 +703,17 @@ function colors(){
 }
 function drawBg(){
  const c=cx;
- c.fillStyle='#e9eef7';c.fillRect(0,0,W,H);
- c.strokeStyle='#c7d2e8';c.lineWidth=2;c.beginPath();for(let x=0;x<=W;x+=50){c.moveTo(x,0);c.lineTo(x,330)}for(let y=0;y<=330;y+=50){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
+ const wg=c.createLinearGradient(0,0,0,330);wg.addColorStop(0,'#1a2456');wg.addColorStop(1,'#2a3778');c.fillStyle=wg;c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(10,14,40,.55)';c.lineWidth=2;c.beginPath();for(let x=0;x<=W;x+=50){c.moveTo(x,0);c.lineTo(x,330)}for(let y=0;y<=330;y+=50){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
  // lamp glow
- const lg=c.createRadialGradient(140,40,10,140,40,320);lg.addColorStop(0,'rgba(255,214,120,.55)');lg.addColorStop(1,'rgba(255,214,120,0)');c.fillStyle=lg;c.fillRect(0,0,W,330);
+ const lg=c.createRadialGradient(140,40,10,140,40,320);lg.addColorStop(0,'rgba(255,200,120,.42)');lg.addColorStop(1,'rgba(255,214,120,0)');c.fillStyle=lg;c.fillRect(0,0,W,330);
  c.fillStyle='#2b2b30';c.fillRect(128,0,4,26);c.fillStyle='#ffd36b';c.beginPath();c.arc(130,36,13,0,7);c.fill();
  // shelf with bottles
  c.fillStyle='#8a5a33';c.fillRect(560,120,220,10);
  [['#3b1d10',590],['#1c120b',625],['#c8321e',660],['#6a4428',695],['#f2c94c',735]].forEach(([col,x])=>{c.fillStyle=col;c.fillRect(x,76,22,44);c.fillRect(x+7,66,8,12);c.fillStyle='#fff';c.fillRect(x+2,92,18,12)});
  // counter
- const g=c.createLinearGradient(0,330,0,H);g.addColorStop(0,'#aab1bb');g.addColorStop(.08,'#8f97a2');g.addColorStop(1,'#5f6670');c.fillStyle=g;c.fillRect(0,330,W,H-330);
- c.fillStyle='#c9cfd7';c.fillRect(0,330,W,6);
+ const g=c.createLinearGradient(0,330,0,H);g.addColorStop(0,'#8a93a6');g.addColorStop(.08,'#5f687c');g.addColorStop(1,'#2c3242');c.fillStyle=g;c.fillRect(0,330,W,H-330);
+ c.fillStyle='#b7c0d2';c.fillRect(0,330,W,4);
  // stove
  c.fillStyle='#1d1d22';c.beginPath();c.ellipse(CX,440,250,74,0,0,7);c.fill();
  c.fillStyle='#2d2d33';c.beginPath();c.ellipse(CX,434,236,66,0,0,7);c.fill();
@@ -772,12 +800,12 @@ function draw(t){
  drawFlames(t,true);
  if(!S.wok){c.fillStyle='rgba(15,22,48,.0)'}
  drawFx();drawSpatula();
- if(!S.wok&&S.cust){c.fillStyle='rgba(255,255,255,.85)';c.font='800 22px Nunito';c.textAlign='center';c.fillText('Klik di sini buat taruh wajan',CX,330)}
+ if(!S.wok&&S.cust){c.fillStyle='rgba(255,255,255,.85)';c.font='700 22px "Plus Jakarta Sans",sans-serif';c.textAlign='center';c.fillText('Klik di sini buat taruh wajan',CX,330)}
 }
 function drawCust(c,p,mood,t,off){
  c.clearRect(0,0,220,240);
- c.fillStyle='#ffe7a8';c.beginPath();c.arc(110,120,104,0,7);c.fill();
- if(!p){c.fillStyle='#e3c47a';c.font='800 18px Nunito';c.textAlign='center';c.fillText('Belum ada',110,118);c.fillText('pembeli',110,140);return}
+ c.fillStyle='#2c3d86';c.beginPath();c.arc(110,120,104,0,7);c.fill();
+ if(!p){c.fillStyle='#8ea0e6';c.font='700 20px "Plus Jakarta Sans",sans-serif';c.textAlign='center';c.fillText('Belum ada',110,118);c.fillText('pembeli',110,140);return}
  c.save();c.beginPath();c.arc(110,120,104,0,7);c.clip();c.translate(off,Math.sin(t*2)*1.5);
  c.fillStyle=p.shirt;c.beginPath();c.ellipse(110,262,92,70,0,0,7);c.fill();
  c.fillStyle=p.skin;c.fillRect(96,160,28,30);
@@ -850,7 +878,7 @@ $('b-trash').addEventListener('click',trash);
 $('b-serve').addEventListener('click',serve);
 $('b-start').addEventListener('click',()=>{aInit();SFX.tektek();$('m-start').hidden=true;setTimeout(newCustomer,1300)});
 $('b-next').addEventListener('click',()=>{$('m-res').hidden=true;SFX.tektek();S.cust.x=0;setTimeout(newCustomer,1200);S.cust.leave=true;S.wok=false;S.parts=[];ui()});
-$('b-mute').addEventListener('click',e=>{A.on=!A.on;if(A.m)A.m.gain.value=A.on?1:0;if(!A.on&&'speechSynthesis'in window)speechSynthesis.cancel();e.currentTarget.textContent='Suara: '+(A.on?'nyala':'mati');e.currentTarget.setAttribute('aria-pressed',!A.on)});
+$('b-mute').addEventListener('click',e=>{A.on=!A.on;if(A.m)A.m.gain.value=A.on?1:0;if(!A.on&&'speechSynthesis'in window)speechSynthesis.cancel();$('snd-w').setAttribute('d',A.on?'M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12':'M16 9l6 6M22 9l-6 6');e.currentTarget.setAttribute('aria-label',A.on?'Matikan suara':'Nyalakan suara');e.currentTarget.setAttribute('aria-pressed',!A.on)});
 addEventListener('keydown',e=>{
  if(e.target.closest&&e.target.closest('input,textarea'))return;
  if(!$('m-res').hidden||!$('m-start').hidden)return;
@@ -860,7 +888,9 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- boot ---------- */
-function start(d){
+function howTiles(){const t=[['bottle','#f2c94c','Taruh wajan, nyalakan api, tuang minyak.'],['garlic','','Tumis bawang, masukkan lauk dan nasi.'],['bottle','#3b1d10','Bumbui dengan kecap dan garam. Cicip dulu!'],['shrimp','','Geser sutil buat oseng. Api besar + lempar = wok hei.']];
+ $('how').innerHTML=t.map(([i,c,x])=>`<li>${ICO[i](c)}${x}</li>`).join('')}
+function start(d){howTiles();
  if(d&&typeof d.score==='number'){S.score=d.score;S.round=d.round|0;S.tip=d.tip|0}
  buildShelf();ui();requestAnimationFrame(frame);
 }
