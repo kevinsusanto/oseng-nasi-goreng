@@ -420,7 +420,15 @@ function aInit(){
  A.flame=loop(A.nz,[['bandpass',420,.7],['lowpass',1400,.7]]);
  A.rum=loop(A.br,[['lowpass',160,.7]]);
  A.siz=loop(A.nz,[['highpass',2600,.7],['peaking',6500,1,6]]);
- A.scr=loop(A.nz,[['bandpass',1700,2.5]]);
+ // friction texture: noise whose level jumps like stick-slip, with grit clicks
+ const fb=c.createBuffer(1,len,c.sampleRate),fd=fb.getChannelData(0);let jt=0,jl=.5,jc=.5;
+ for(let i=0;i<len;i++){if(--jt<=0){jt=c.sampleRate/rnd(30,110);jl=.2+Math.random()*.8}jc+=(jl-jc)*.03;let x=(Math.random()*2-1)*jc;if(Math.random()<.003)x+=(Math.random()*2-1)*2.2;fd[i]=x}A.fr=fb;
+ // the wok body: a bank of narrow resonances a scraping spatula excites
+ A.wok=c.createGain();A.wok.gain.value=1;const wo=c.createGain();wo.gain.value=.9;wo.connect(A.m);
+ [[1,22,14],[1.52,26,15],[2.27,30,16],[2.98,32,15],[3.71,34,13],[4.6,36,11],[5.47,38,9],[6.6,40,7],[7.9,42,6],[9.3,44,5]].forEach(([m,q,gn])=>{const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=330*m*rnd(.985,1.015);f.Q.value=q;const g=c.createGain();g.gain.value=gn;A.wok.connect(f);f.connect(g);g.connect(wo)});
+ {const s=c.createBufferSource();s.buffer=fb;s.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1600;bp.Q.value=1.1;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=3200;const hg=c.createGain();hg.gain.value=.32;
+  const o=c.createGain();o.gain.value=0;s.connect(bp);bp.connect(o);s.connect(hp);hp.connect(hg);hg.connect(o);o.connect(A.m);const sd=c.createGain();sd.gain.value=.55;o.connect(sd);sd.connect(A.wok);s.start(0,Math.random()*1.5);A.scr=o;A.scrBp=bp;A.scrSrc=s}
+ A.rus=loop(fb,[['bandpass',850,.8],['lowpass',2200,.7]]);
  A.amb=loop(A.br,[['lowpass',380,.7]]);A.amb.gain.value=.05;
 }
 function loop(buf,fs){
@@ -445,7 +453,14 @@ function tn({f=440,type='sine',dur=.3,vol=.3,at=0,f2,att=.005}){
 const SFX={
  tick(at=0){nb({f:3800,q:3,dur:.018,vol:.7,at})},
  ignite(){[0,.13,.26].forEach(a=>SFX.tick(a));nb({type:'lowpass',f:160,f2:2200,q:1,dur:.35,vol:.9,at:.33,att:.04});nb({type:'lowpass',f:900,f2:220,q:.7,dur:.8,vol:.5,at:.6,att:.02})},
- clang(v=1){const f=rnd(360,520);[[1,1,.45],[2.32,.5,.3],[4.25,.32,.2],[6.63,.18,.14]].forEach(([m,a,d])=>tn({f:f*m,dur:d*(.7+v*.5),vol:.16*a*v,type:'sine'}));nb({f:5200,q:2,dur:.02,vol:.35*v})},
+ clang(v=1){const f=rnd(560,760);[[1,1,.55],[1.007,.6,.6],[2.41,.55,.38],[2.43,.3,.42],[3.98,.35,.24],[5.83,.22,.16],[8.1,.14,.1]].forEach(([m,a,d])=>tn({f:f*m,dur:d*(.6+v*.5),vol:.13*a*v,type:'sine'}));nb({type:'highpass',f:4000,q:.7,dur:.025,vol:.4*v});nb({f:1800,q:1,dur:.05,vol:.25*v,buf:A.fr})},
+ scrape(dur=.2,v=1,at=0,b=1){if(!A.c)return;const c=A.c,t=c.currentTime+at,s=c.createBufferSource();s.buffer=A.fr;s.playbackRate.value=rnd(.85,1.25);
+  const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.3;bp.frequency.setValueAtTime(rnd(1200,1700)*b,t);bp.frequency.exponentialRampToValueAtTime(rnd(2300,3400)*b,t+dur);
+  const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=3400;const hg=c.createGain();hg.gain.value=.36;
+  const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.018);g.gain.linearRampToValueAtTime(v*.75,t+dur*.8);g.gain.exponentialRampToValueAtTime(.0008,t+dur+.05);
+  s.connect(bp);bp.connect(g);s.connect(hp);hp.connect(hg);hg.connect(g);g.connect(A.m);const sd=c.createGain();sd.gain.value=.6;g.connect(sd);sd.connect(A.wok);s.start(t,Math.random()*1.5);s.stop(t+dur+.1)},
+ rustle(dur=.2,v=.5,at=0){nb({f:rnd(700,1100),q:.8,dur,vol:v,at,att:.02,buf:A.fr});nb({type:'lowpass',f:500,q:.7,dur:dur*.7,vol:v*.6,at,att:.01,buf:A.br})},
+ stroke(v=1,at=0,food=0,dur=.2){SFX.scrape(dur,.55*v,at,food?.9:1.1);if(food)SFX.rustle(dur+.06,.5*food*v,at+.02)},
  tek(at=0){tn({f:1180,dur:.09,vol:.32,at});tn({f:2950,dur:.05,vol:.12,at});nb({f:3000,q:4,dur:.02,vol:.3,at})},
  tektek(){[0,.17,.34,.7,.87,1.04].forEach(a=>SFX.tek(a))},
  hiss(v=1,dur=1.1){nb({type:'highpass',f:2400,q:.7,dur,vol:.55*v,att:.01});nb({f:5500,q:1.5,dur:dur*.8,vol:.35*v,att:.01})},
@@ -544,7 +559,8 @@ function stirCount(d){
  stirAcc+=d;S.since=0;
  if(stirAcc>1.6){stirAcc=0;S.stirs++;S.mix=Math.min(1,S.mix+.13);S.pud.forEach(p=>p.a-=.3);S.pud=S.pud.filter(p=>p.a>0);logPush({type:'stir'})}
 }
-function autoStir(){if(!S.wok||S.auto||S.toss)return;aInit();S.auto={t:0,pu:null,pv:null};SFX.clang(.7);if(S.parts.length){stirCount(1.7);stirCount(1.7)}}
+function autoStir(){if(!S.wok||S.auto||S.toss)return;aInit();S.auto={t:0,pu:null,pv:null};
+ const food=clamp(S.parts.length/260);[[0,1,.2],[.19,.8,.15],[.37,1,.2],[.55,.75,.14]].forEach(([a,v,d])=>SFX.stroke(v*rnd(.85,1.1),a,food,d));SFX.clang(.45);if(S.parts.length){stirCount(1.7);stirCount(1.7)}}
 function toss(){
  if(!S.wok||S.toss||!S.parts.length)return;aInit();
  S.toss={t:0,landed:false};try{navigator.vibrate&&navigator.vibrate(25)}catch(x){}SFX.whoosh();S.since=0;S.mix=Math.min(1,S.mix+.2);logPush({type:'toss'});
@@ -789,7 +805,7 @@ function update(dt){
  if(S.cust&&S.cust.x>0)S.cust.x=Math.max(0,S.cust.x-dt*600);
  // auto stir
  if(S.auto){const a=S.auto;a.t+=dt;const ang=a.t/.7*Math.PI*2,u=Math.sin(ang)*.6,v=Math.sin(ang*2)*.32;if(a.pu!=null)push(a.pu,a.pv,u,v);a.pu=u;a.pv=v;ptr.au=u;ptr.av=v;
-  if(Math.abs(a.t-.35)<dt)SFX.clang(.6);if(a.t>.7){S.auto=null;SFX.clang(.5)}}
+  if(Math.abs(a.t-.35)<dt){SFX.clang(.5);if(S.parts.length)S.burst=Math.max(S.burst||0,clamp((S.temp-110)/150)*.55)}if(a.t>.7){S.auto=null;SFX.clang(.35);if(S.parts.length)S.burst=Math.max(S.burst||0,clamp((S.temp-110)/150)*.5)}}
  // toss
  if(S.toss){S.toss.t+=dt;const t=S.toss.t;S.lift=t<.45?-Math.sin(Math.PI*t/.45)*30:0;if(t>.62&&!S.toss.landed){S.toss.landed=true;SFX.clang(1);S.burst=Math.max(S.burst||0,clamp((S.temp-110)/150))}if(t>.9)S.toss=null}
  // particles
@@ -809,7 +825,9 @@ function update(dt){
   S.burst=Math.max(0,(S.burst||0)-dt*.9);
   const content=S.parts.length||S.items.minyak?1:.12;
   const sz=S.wok?clamp((S.temp-105)/170)*content*.32+S.burst*.35:0;setG(A.siz,sz,.05);
-  ptr.sp*=Math.pow(.02,dt);setG(A.scr,S.wok&&S.parts.length?clamp(ptr.sp*.0016,0,.55):0,.03);
+  ptr.sp*=Math.pow(.02,dt);{const sp=S.wok?clamp(ptr.sp*.0016,0,.6):0,food=clamp(S.parts.length/260);setG(A.scr,sp*(food?.85:1),.025);setG(A.rus,sp*food*.7,.03);
+  if(A.c){A.scrBp.frequency.setTargetAtTime(1100+sp*3800,A.c.currentTime,.04);A.scrSrc.playbackRate.setTargetAtTime(.8+sp*.9,A.c.currentTime,.05)}
+  if(sp>.15&&S.parts.length)S.burst=Math.max(S.burst||0,clamp((S.temp-110)/150)*sp*.6)}
   if(S.wok&&S.temp>150&&(S.items.minyak||S.parts.length)){pop+=dt*(S.temp-150)/25*(S.items.minyak?1:.4);while(pop>1){pop-=Math.random()*2;SFX.pop()}}
  }
 }
@@ -1020,7 +1038,9 @@ let lastClang=0;
 cv.addEventListener('pointermove',e=>{const p=toLogical(e);const dx=p.x-ptr.x,dy=p.y-ptr.y;ptr.x=p.x;ptr.y=p.y;ptr.in=true;
  if(ptr.down&&S.wok&&!S.toss){const d=toDisk(p.x,p.y);if(d.u*d.u+d.v*d.v<1.4){push(ptr.lu,ptr.lv,d.u,d.v);const dist=Math.hypot(d.u-ptr.lu,d.v-ptr.lv);if(S.parts.length)stirCount(dist);
   ptr.sp=Math.max(ptr.sp,Math.hypot(dx,dy)/Math.max(.008,(e.timeStamp-(ptr.ts||0))/1000)*.05);
-  if(dist>.09&&performance.now()-lastClang>170&&Math.random()<.5){lastClang=performance.now();SFX.clang(rnd(.35,.7))}}ptr.lu=d.u;ptr.lv=d.v}ptr.ts=e.timeStamp});
+  const ddu=d.u-ptr.lu,ddv=d.v-ptr.lv,rev=(ptr.du||0)*ddu+(ptr.dv||0)*ddv<0;if(dist>.004){ptr.du=ddu;ptr.dv=ddv}
+  if(rev&&dist>.02&&performance.now()-lastClang>140){lastClang=performance.now();SFX.stroke(rnd(.4,.6),0,clamp(S.parts.length/260),.09)}
+  if(d.u*d.u+d.v*d.v>.8&&dist>.06&&performance.now()-lastClang>260&&Math.random()<.35){lastClang=performance.now();SFX.clang(rnd(.3,.55))}}ptr.lu=d.u;ptr.lv=d.v}ptr.ts=e.timeStamp});
 const up=()=>{ptr.down=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{ptr.in=false;ptr.down=false});
 $('shelf').addEventListener('click',e=>{const t=e.target.closest('.tabs button');if(t){setTab(+t.dataset.t);return}const b=e.target.closest('.ing');if(b){addIng(b.dataset.k);try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}});
