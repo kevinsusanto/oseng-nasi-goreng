@@ -99,6 +99,13 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .tabs button{flex:1;border:0;background:var(--glass);border-radius:10px;min-height:38px;font-weight:600;font-size:12.5px;color:var(--soft);position:relative;white-space:nowrap;padding:0 6px}
 .tabs button[aria-selected=true]{background:#fff;color:#0c1129}
 .tabs button.sug::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+#bumper{position:fixed;inset:0;z-index:20;background:#080809;display:grid;place-content:center;justify-items:center;gap:32px;transition:opacity .35s}
+#bumper.out{opacity:0;pointer-events:none}
+#bumper svg{width:min(68vw,390px);height:auto;animation:reveal .8s ease-out}
+@keyframes reveal{from{clip-path:polygon(0 0,10% 0,0 100%,0 100%)}to{clip-path:polygon(0 0,110% 0,100% 100%,0 100%)}}
+#b-skip{font:15px/1.4 system-ui,sans-serif;min-height:44px;padding:8px 18px;border:1px solid #777;border-radius:24px;background:#222;color:#fff}
+.pow{margin:14px 0 0;font-size:12px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){#bumper svg{animation:none}}
 .sample{font-size:12px;color:var(--soft);margin:12px 0 0}
 .modal{position:fixed;inset:0;background:rgba(5,8,22,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
 .modal[hidden]{display:none}
@@ -259,10 +266,21 @@ button:disabled{opacity:.35;cursor:not-allowed}
     <section class="card shelf" aria-label="Bahan dan bumbu">
       <div class="head"><h2>Bahan &amp; bumbu</h2><span class="lbl">klik untuk masukkan</span></div>
       <div id="shelf"></div>
-      <p class="sample">Pelanggan dan pesanan di game ini rekaan.</p>
+      <p class="sample">Pelanggan dan pesanan di game ini rekaan. Powered by WTL Game OS.</p>
     </section>
   </aside>
 </main>
+
+<div id="bumper" role="dialog" aria-label="WTL Game OS">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 108" width="448" height="108" role="img" aria-label="WTL Game OS">
+<path fill="#fff" d="M0 8H27L44 64L60 24H78L94 64L112 8H139L107 100H83L69 65L55 100H31Z M147 8H239L230 31H181V100H155V31H139Z M189 39H214V77H240L232 100H189Z"/>
+<g fill="none" stroke="white" stroke-width="8.5">
+<path d="M299 21A16 16 0 1 0 299 34V29H285 M311 46L326 12H329L344 46M316 36H338M358 46V13H360L375 34L390 13H392V46M444 14H412V42H444M412 28H440"/>
+<ellipse cx="286" cy="81" rx="16" ry="15"/>
+<path d="M348 69C339 63 318 63 318 73C318 83 347 77 347 88C347 98 326 99 316 92"/>
+</g><path fill="#fff" d="M368 65H444L433 96H357Z"/></svg>
+  <button id="b-skip">Skip</button>
+</div>
 
 <div class="modal" id="m-start">
   <div class="mc">
@@ -271,6 +289,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
     <p>Pembeli antre di gerobakmu. Masak sesuai pesanan, jangan sampai keasinan. Kalau rasanya pas, resep racikanmu bisa disimpan buat masak di rumah.</p>
     <ol class="how" id="how"></ol>
     <button class="big" id="b-start">Tek-tek! Buka warung</button>
+    <p class="pow">Powered by WTL Game OS</p>
   </div>
 </div>
 
@@ -985,7 +1004,10 @@ addEventListener('keydown',e=>{
 /* ---------- boot ---------- */
 function howTiles(){const t=[['bottle','#f2c94c','Taruh wajan, nyalakan api, tuang minyak.'],['garlic','','Tumis bawang, masukkan lauk dan nasi.'],['bottle','#3b1d10','Bumbui dengan kecap dan garam. Cicip dulu!'],['shrimp','','Geser sutil buat oseng. Api besar + lempar = wok hei.']];
  $('how').innerHTML=t.map(([i,c,x])=>`<li>${ICO[i](c)}${x}</li>`).join('')}
-function start(d){howTiles();
+function bumper(){const b=$('bumper');let done=false;const go=()=>{if(done)return;done=true;clearTimeout(t);b.classList.add('out');setTimeout(()=>{b.remove();$('b-start').focus()},350);removeEventListener('keydown',k,true)};
+ const k=e=>{if(e.key==='Enter'||e.key==='Escape'||e.key===' '){e.preventDefault();e.stopPropagation();go()}};
+ const t=setTimeout(go,matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600);$('b-skip').addEventListener('click',go);addEventListener('keydown',k,true)}
+function start(d){howTiles();bumper();
  if(d&&typeof d.score==='number'){S.score=d.score;S.round=d.round|0;S.tip=d.tip|0}
  buildShelf();ui();requestAnimationFrame(frame);
 }
