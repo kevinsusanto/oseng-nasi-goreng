@@ -3,7 +3,7 @@
 State: quick
 Kind: new app
 Asked by: Kevin Susanto, 2026-12-17
-Shown at: local only
+Shown at: https://claude.ai/artifact/SSpS6BiX6m1tahkBgUfN55 (private artifact)
 Data: made-up only
 
 ## What it is for
@@ -22,3 +22,4 @@ No accounts, no saved progress between visits, no leaderboard, no recorded audio
 
 | Date | What was shown | Proof the main path works | What the person said |
 | --- | --- | --- | --- |
+| 2026-12-17 | First version: wok, gas, 17 ingredients, stir/toss/taste, customers, recipe download | proof/2026-12-17-recipe-unlocked.jpg | Not seen yet |
