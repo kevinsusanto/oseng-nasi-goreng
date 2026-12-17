@@ -24,4 +24,4 @@ No accounts, no saved progress between visits, no leaderboard, no recorded audio
 | --- | --- | --- | --- |
 | 2026-12-17 | First version: wok, gas, 17 ingredients, stir/toss/taste, customers, recipe download | proof/2026-12-17-recipe-unlocked.jpg | "Gila bagus banget ini" |
 | 2026-12-17 | Modern UI: night palette, glass panels, line icons, one-screen desktop layout, order-first phone layout | proof/2026-12-17-modern-desktop.jpg | Asked for it; then said phone was hard to play because condiments sat below |
-| 2026-12-17 | One-screen phone layout: wok, actions and a tabbed condiment tray that follows the cooking step | proof/2026-12-17-phone-one-screen.jpg | Asked: "Di hape masih susah mainnya" — reaction pending |
+| 2026-12-17 | One-screen phone layout: wok, actions and a tabbed condiment tray that follows the cooking step | proof/2026-12-17-phone-one-screen.jpg | "Udah aku coba di hape, enak sekarang, tapi enakkan main di desktop karena gede" |
