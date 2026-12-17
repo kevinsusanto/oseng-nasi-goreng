@@ -1,0 +1,24 @@
+# Quick build: Oseng Nasi Goreng
+
+State: quick
+Kind: new app
+Asked by: Kevin Susanto, 2026-12-17
+Shown at: local only
+Data: made-up only
+
+## What it is for
+
+A browser arcade game for anyone who likes nasi goreng. The player sets the wok on the stove, lights the gas, cooks with shrimp, kecap asin, kecap manis and other condiments, then a made-up customer judges the plate. When the seasoning is right, the player can download the recipe they actually cooked.
+
+## First version
+
+One page: a warung night-cart scene with a live wok, a gas control, a shelf of ingredients and condiments, stir, toss and taste actions, synthesized cooking sounds, and made-up customers with orders. The main path: place wok, light gas, oil, aromatics, rice, season, stir, serve, read the verdict, download the recipe.
+
+## Not in it
+
+No accounts, no saved progress between visits, no leaderboard, no recorded audio files (all sounds are synthesized), no real customer data.
+
+## Showings
+
+| Date | What was shown | Proof the main path works | What the person said |
+| --- | --- | --- | --- |
