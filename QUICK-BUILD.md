@@ -25,4 +25,5 @@ No accounts, no saved progress between visits, no leaderboard, no recorded audio
 | 2026-12-17 | First version: wok, gas, 17 ingredients, stir/toss/taste, customers, recipe download | proof/2026-12-17-recipe-unlocked.jpg | "Gila bagus banget ini" |
 | 2026-12-17 | Modern UI: night palette, glass panels, line icons, one-screen desktop layout, order-first phone layout | proof/2026-12-17-modern-desktop.jpg | Asked for it; then said phone was hard to play because condiments sat below |
 | 2026-12-17 | One-screen phone layout: wok, actions and a tabbed condiment tray that follows the cooking step | proof/2026-12-17-phone-one-screen.jpg | "Udah aku coba di hape, enak sekarang, tapi enakkan main di desktop karena gede" |
-| 2026-12-17 | Landscape phone layout: big wok on the left, order, controls and condiment tray on the right | proof/2026-12-17-phone-landscape.jpg | Asked for it ("Yes, add landscape") — reaction pending |
+| 2026-12-17 | Landscape phone layout: big wok on the left, order, controls and condiment tray on the right | proof/2026-12-17-phone-landscape.jpg | Asked for it ("Yes, add landscape") |
+| 2026-12-17 | Fredoka font, the owner's logo, sosis, bakso, petai, bawang goreng and four new dishes | proof/2026-12-17-logo-fredoka-desktop.jpg | Chose Fredoka and new ingredients; sent the logo — reaction pending |

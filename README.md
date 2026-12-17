@@ -2,7 +2,7 @@
 
 Game arcade masak nasi goreng di warung tek-tek malam. Taruh wajan, nyalakan kompor, tumis bumbu, masukkan nasi dan kecap, oseng dan lempar wajan, lalu sajikan ke pembeli. Pembeli menilai rasa asin, manis dan pedas sesuai pesanannya. Kalau asinnya pas, resep racikanmu bisa diunduh untuk dimasak di rumah.
 
-Semua dalam satu file: [`index.html`](index.html). Tanpa build, tanpa dependensi. Semua efek suara dibuat langsung di browser dengan Web Audio.
+Semua dalam satu halaman: [`index.html`](index.html) plus `logo.webp`. Tanpa build, tanpa dependensi. Semua efek suara dibuat langsung di browser dengan Web Audio.
 
 ## Cara main
 
