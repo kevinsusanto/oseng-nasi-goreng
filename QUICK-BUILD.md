@@ -3,7 +3,7 @@
 State: quick
 Kind: new app
 Asked by: Kevin Susanto, 2026-12-17
-Shown at: https://claude.ai/artifact/SSpS6BiX6m1tahkBgUfN55 (private artifact)
+Shown at: https://claude.ai/artifact/SSpS6BiX6m1tahkBgUfN55
 Data: made-up only
 
 ## What it is for
