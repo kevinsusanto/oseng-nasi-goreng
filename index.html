@@ -811,12 +811,15 @@ function update(dt){
  // particles
  const pull=Math.min(1,dt*.9);for(const p of S.parts){if(p.z===0){const m=Math.hypot(p.u,p.v);if(m>.42){const f=1-pull*1.1*(m-.42)/m;p.u*=f;p.v*=f}}if(p.z>0||p.vz>0){p.vz-=1500*dt;p.z+=p.vz*dt;if(p.z<=0){p.z=0;p.vz=0}}}
  // fx
- S.fx=S.fx.filter(f=>(f.life-=dt)>0);for(const f of S.fx){f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.k==='grain')f.vy+=200*dt;if(f.k==='smoke'||f.k==='steam'){f.r+=dt*14;f.vx+=rnd(-20,20)*dt}}
+ S.fx=S.fx.filter(f=>(f.life-=dt)>0);for(const f of S.fx){f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.k==='grain')f.vy+=200*dt;if(f.k==='smoke'||f.k==='steam'||f.k==='wisp'){const age=f.max-f.life;f.r+=dt*(f.k==='wisp'?9:f.k==='steam'?20:16);f.vx+=(Math.sin(f.ph+age*2.6)*34+rnd(-14,14))*dt;f.vy*=1-dt*.12}}
  S.pours=S.pours.filter(p=>(p.t+=dt)<1.3);
  if(S.wok){
   const hot=S.temp>130;
-  if(hot&&S.parts.length&&Math.random()<dt*8)S.fx.push({k:'steam',x:CX+rnd(-150,150),y:CY+rnd(-10,20),vx:rnd(-10,10),vy:rnd(-70,-40),r:rnd(10,22),life:rnd(1,1.8),a:.18});
-  if((S.burn>.15||(S.temp>250&&S.items.minyak&&!S.parts.length))&&Math.random()<dt*(6+S.burn*20))S.fx.push({k:'smoke',x:CX+rnd(-120,120),y:CY+rnd(-10,20),vx:rnd(-10,10),vy:rnd(-80,-50),r:rnd(14,26),life:rnd(1.4,2.4),a:.25+S.burn*.4});
+  const heat=clamp((S.temp-110)/160),fxn=S.fx.length<180;
+  if(hot&&S.parts.length&&fxn){const rate=(6+heat*14)*(1+(S.burst||0)*2.5);
+   if(Math.random()<dt*rate){const l=rnd(2.4,3.6);S.fx.push({k:'steam',x:CX+rnd(-140,140),y:CY+rnd(-24,6),vx:rnd(-8,8),vy:rnd(-96,-62),r:rnd(16,28),life:l,max:l,ph:rnd(0,6.28),a:.3+heat*.2})}
+   if(Math.random()<dt*rate*.7){const l=rnd(2.2,3.2);S.fx.push({k:'wisp',x:CX+rnd(-120,120),y:CY+rnd(-20,4),vx:rnd(-6,6),vy:rnd(-124,-86),r:rnd(11,17),life:l,max:l,ph:rnd(0,6.28),a:.34+heat*.22})}}
+  if(fxn&&(S.burn>.15||(S.temp>250&&S.items.minyak&&!S.parts.length))&&Math.random()<dt*(6+S.burn*20)){const l=rnd(1.8,2.8);S.fx.push({k:'smoke',x:CX+rnd(-120,120),y:CY+rnd(-10,20),vx:rnd(-10,10),vy:rnd(-80,-50),r:rnd(16,28),life:l,max:l,ph:rnd(0,6.28),a:.3+S.burn*.45})}
  }
  // audio mix
  if(A.c){
@@ -938,10 +941,13 @@ function drawSpatula(){
  c.rotate(ang);c.fillStyle='#6b4423';c.fillRect(8,-5,190,10);c.fillStyle='#b9bec6';c.fillRect(-4,-3,30,6);
  c.rotate(-ang);c.fillStyle='#d5d9df';c.strokeStyle='#8d939b';c.lineWidth=2;c.beginPath();c.moveTo(-24,-14);c.lineTo(20,-10);c.lineTo(22,12);c.lineTo(-22,16);c.closePath();c.fill();c.stroke();c.restore();
 }
+const PUFF=(()=>{const mk=rgb=>{const o=document.createElement('canvas');o.width=o.height=64;const g=o.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,`rgba(${rgb},1)`);r.addColorStop(.35,`rgba(${rgb},.6)`);r.addColorStop(.7,`rgba(${rgb},.18)`);r.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=r;g.fillRect(0,0,64,64);return o};return{light:mk('255,250,240'),dark:mk('58,52,48')}})();
 function drawFx(){
  const c=cx;
  for(const f of S.fx){
-  if(f.k==='steam'||f.k==='smoke'){c.fillStyle=f.k==='steam'?`rgba(255,255,255,${f.a*clamp(f.life)})`:`rgba(70,64,60,${f.a*clamp(f.life/1.5)})`;c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill()}
+  if(f.k==='steam'||f.k==='smoke'||f.k==='wisp'){const age=f.max-f.life,sp=f.k==='smoke'?PUFF.dark:PUFF.light;c.globalAlpha=Math.min(1,f.a*clamp(age/.3)*clamp(f.life/(f.max*.42)));
+   if(f.k==='wisp'){c.save();c.translate(f.x,f.y);c.rotate(Math.sin(f.ph+age*2.2)*.55);c.drawImage(sp,-f.r*.45,-f.r*1.9,f.r*.9,f.r*3.8);c.restore()}
+   else c.drawImage(sp,f.x-f.r,f.y-f.r,f.r*2,f.r*2);c.globalAlpha=1}
   else if(f.k==='grain'){c.fillStyle=f.c;c.fillRect(f.x,f.y,2.5,2.5)}
  }
  c.save();c.globalCompositeOperation='lighter';
