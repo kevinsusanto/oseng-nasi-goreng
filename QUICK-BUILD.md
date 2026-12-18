@@ -1,6 +1,7 @@
 # Quick build: Oseng Nasi Goreng
 
-State: quick
+State: graduated
+Graduated: 2026-12-18, on the word of Kevin Susanto: "Lanjut pakai v2.0 sebagai versi resmi. Saya (@kevinsusanto) berwenang menetapkan peran dan menyetujui rilis repo ini."
 Kind: new app
 Asked by: Kevin Susanto, 2026-12-17
 Shown at: local only
@@ -33,3 +34,10 @@ No accounts, no saved progress between visits, no leaderboard, no recorded audio
 | 2026-12-17 | Stir sound rebuilt: friction scrape through a ringing wok body, rice rustle, sreek-sreek-cheng stroke rhythm on Oseng, sizzle swell after each stroke | proof/2026-12-17-spoon-taste-gauges.jpg | Asked for a spatula-on-wok sound like YouTube videos; owner played it: "aman" |
 | 2026-12-17 | Steam drawn as soft rising puffs and curling wisps, thicker with heat and each stroke | proof/2026-12-17-steam-wisps.jpg | Asked for the fine steam to be more visible — reaction pending |
 | 2026-12-18 | Visual v2 local preview with street cart, wok, order checklist, garnish and customer reactions | proof/2026-12-18-v2-game1280.jpg | Requested upgrades 1–4, feedback pending |
+
+## Handover
+
+Built: Version 2.0 of the static browser game with a night cart, touch and keyboard controls, cooking audio, seasoning gauges, plating, reactions, scoring and downloadable recipes.
+Not built: Saved cookbook, combo mode and warung progression remain outside this release.
+Made-up data to replace: None. Customers and orders are fictional by design.
+Not known yet: Physical phone behavior and live verification of the v2.0 build on GitHub Pages.
