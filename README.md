@@ -11,10 +11,14 @@ Buka `index.html` di browser.
 | Aksi | Mouse / sentuh | Keyboard |
 | --- | --- | --- |
 | Taruh wajan | Klik kompor atau tombol Taruh wajan | W |
-| Atur api | Mati / Kecil / Sedang / Besar | 0–3 |
+| Atur api | Geser kenop ke kanan atau atas untuk membesarkan api, atau pilih Mati / Kecil / Sedang / Besar | 0–3 |
 | Oseng | Geser sutil di dalam wajan, atau tombol Oseng | S |
 | Lempar wajan (wok hei di api besar) | Tombol Lempar | Spasi |
 | Cicip | Tombol Cicip | C |
 | Sajikan | Tombol Sajikan | Enter |
+
+Tanda centang di bon menunjukkan lauk pesanan yang sudah masuk. Angka berlatar kuning di rak menunjukkan total takaran. Di HP, geser baris pesanan atau bahan untuk melihat sisanya.
+
+Setelah menekan **Sajikan**, pilih pelengkap sesukamu, lalu tekan **Antar ke pelanggan**. Kerupuk, acar, timun, dan telur mata sapi ikut tertulis di resep jika dipilih. Pelengkap tidak memengaruhi nilai atau menggantikan lauk pesanan.
 
 Pembeli dan pesanan di game ini rekaan.
